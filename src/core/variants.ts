@@ -24,6 +24,14 @@ function themed(
 }
 
 /**
+ * Semantic classes whether or not a theme is configured (no legacy palette
+ * fallback), plus the active theme's class overrides as {@link themed} adds.
+ */
+function semanticOnly(component: keyof ThemeClassOverrides | null, semantic: string): string {
+  return getActiveTheme() ? themed(component, semantic, semantic) : semantic;
+}
+
+/**
  * {@link themed} for a variant written only in legacy palette classes: the
  * semantic form is derived with {@link toSemantic}.
  */
@@ -431,30 +439,29 @@ const variants: VariantsType = {
         ),
     },
 
+    // Outline: a bordered neutral button. Semantic tokens with or without a
+    // configured theme, so it follows the app's theme (light and dark) like
+    // the library components' own classes; no palette fallback.
     outline: {
       default: () =>
-        themed(
+        semanticOnly(
           'button',
-          'bg-transparent hover:bg-accent text-foreground border border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 h-10',
-          'bg-transparent hover:bg-gray-50 active:bg-gray-100 text-gray-900 border border-gray-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-transparent dark:hover:bg-gray-800 dark:active:bg-gray-700 dark:text-gray-50 dark:border-gray-600 inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 h-10'
+          'bg-transparent hover:bg-accent text-foreground border border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 h-10'
         ),
       small: () =>
-        themed(
+        semanticOnly(
           'button',
-          'bg-transparent hover:bg-accent text-foreground border border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 h-8',
-          'bg-transparent hover:bg-gray-50 active:bg-gray-100 text-gray-900 border border-gray-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-transparent dark:hover:bg-gray-800 dark:active:bg-gray-700 dark:text-gray-50 dark:border-gray-600 inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 h-8'
+          'bg-transparent hover:bg-accent text-foreground border border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 h-8'
         ),
       large: () =>
-        themed(
+        semanticOnly(
           'button',
-          'bg-transparent hover:bg-accent text-foreground border border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center rounded-md px-6 py-3 text-base font-medium transition-colors duration-200 h-12',
-          'bg-transparent hover:bg-gray-50 active:bg-gray-100 text-gray-900 border border-gray-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-transparent dark:hover:bg-gray-800 dark:active:bg-gray-700 dark:text-gray-50 dark:border-gray-600 inline-flex items-center justify-center rounded-md px-6 py-3 text-base font-medium transition-colors duration-200 h-12'
+          'bg-transparent hover:bg-accent text-foreground border border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center rounded-md px-6 py-3 text-base font-medium transition-colors duration-200 h-12'
         ),
       withIcon: () =>
-        themed(
+        semanticOnly(
           'button',
-          'bg-transparent hover:bg-accent text-foreground border border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 h-10',
-          'bg-transparent hover:bg-gray-50 active:bg-gray-100 text-gray-900 border border-gray-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-transparent dark:hover:bg-gray-800 dark:active:bg-gray-700 dark:text-gray-50 dark:border-gray-600 inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 h-10'
+          'bg-transparent hover:bg-accent text-foreground border border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 h-10'
         ),
     },
 

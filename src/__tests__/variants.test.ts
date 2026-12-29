@@ -51,8 +51,11 @@ describe('Component Variants', () => {
       it('should generate outline button variants', () => {
         expect(variants.button.outline.default()).toContain('bg-transparent');
         expect(variants.button.outline.default()).toContain('border');
-        expect(variants.button.outline.default()).toContain('border-gray-300');
-        expect(variants.button.outline.default()).toContain('hover:bg-gray-50');
+        // Semantic with or without a theme: it follows the app's theme.
+        expect(variants.button.outline.default()).toContain('border-input');
+        expect(variants.button.outline.default()).toContain('text-foreground');
+        expect(variants.button.outline.default()).toContain('hover:bg-accent');
+        expect(variants.button.outline.default()).toContain('focus-visible:ring-ring');
       });
     });
 

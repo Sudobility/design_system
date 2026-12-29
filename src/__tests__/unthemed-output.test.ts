@@ -16,13 +16,16 @@ import { collectStrings } from './_walk';
 
 /**
  * Every string, and their hash, as the current release emits them. Rebaselined
- * when the dropdown `trigger`/`triggerBordered` variants gained `cursor-pointer`
- * so the dropdown control shows a pointer cursor like other clickable controls.
- * (Previously rebaselined when the default medium `button`/`input` variants
- * gained an explicit `h-10` for a shared control height.)
+ * when the `button.outline.*` variants dropped their palette fallback and became
+ * semantic-only (`text-foreground`, `border-input`, `hover:bg-accent`,
+ * `ring-ring`), so outline buttons follow the app theme with or without
+ * `configureTheme()`. (Previously rebaselined when the dropdown `trigger`/`triggerBordered` variants gained `cursor-pointer`
+ * so the dropdown control shows a pointer cursor like other clickable controls,
+ * and before that when the default medium `button`/`input` variants gained an
+ * explicit `h-10` for a shared control height.)
  */
 const BASELINE_SIZE = 60179;
-const BASELINE_HASH = '13d75d1e1965099ee5976d03d334233f0d71a720252640fd658681b01f5a8a3b';
+const BASELINE_HASH = '4a6e547643130d21b71bcde24b14767193b4ad3c11017a325bd82c53fdec0d61';
 
 /** Changes the theme, or added with the theme-coverage work (not in the baseline). */
 const SKIP = new Set(['configureTheme', 'getThemeColor', 'hslTokenToCss']);
@@ -44,5 +47,15 @@ describe('with no theme configured', () => {
     expect(design.GRADIENTS.buttons.primary).toContain('from-blue-600');
     expect(design.statusIndicatorColors.success).toBe('bg-green-500');
     expect(design.getThemeColor('primary')).toBeUndefined();
+  });
+
+  it('emits semantic classes for the outline button, theme or not', () => {
+    for (const size of ['default', 'small', 'large', 'withIcon'] as const) {
+      const classes = design.variants.button.outline[size]();
+      expect(classes).toContain('text-foreground');
+      expect(classes).toContain('border-input');
+      expect(classes).toContain('focus-visible:ring-ring');
+      expect(classes).not.toMatch(/\b(?:dark:)?\S*-(?:gray|blue)-\d{2,3}\b/);
+    }
   });
 });
