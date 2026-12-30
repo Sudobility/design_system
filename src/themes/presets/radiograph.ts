@@ -50,7 +50,7 @@ const RADIOGRAPH: ThemeTokens = {
   destructiveForeground: '210 38.5% 5.1%',
   success: '152 35% 55%', // #64B48F
   successForeground: '210 38.5% 5.1%',
-  warning: '39 87.2% 60.2%',
+  warning: '24 88% 62%',
   warningForeground: '210 38.5% 5.1%',
   info: '201.1 44% 60.8%',
   infoForeground: '210 38.5% 5.1%',

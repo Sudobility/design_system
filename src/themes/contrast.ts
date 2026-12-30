@@ -156,16 +156,33 @@ export const TEXT_PAIRS: ReadonlyArray<readonly [ContrastToken, ContrastToken]> 
   ['info', 'card'],
   ['info', 'popover'],
   ['info', 'muted'],
-  ['info', 'well'],
+  ['info', 'well'], // `accent` is the hover and selected surface, so whatever a row holds lands
+  // on it: secondary text and the colored text and icons of its actions.
+  ['mutedForeground', 'accent'],
+  ['primary', 'accent'],
+  ['destructive', 'accent'],
+  ['success', 'accent'],
+  ['warning', 'accent'],
+  ['info', 'accent'],
 ];
 
 /**
  * Colored text on its own tint: `text` over `text` at {@link TINT_ALPHA} composited
- * onto `under` — the `bg-primary/10 text-primary` pattern.
+ * onto `under` — the `bg-primary/10 text-primary` pattern, and the same for
+ * each status color.
  */
 export const TINT_PAIRS: ReadonlyArray<readonly [text: ContrastToken, under: ContrastToken]> = [
   ['primary', 'background'],
   ['primary', 'card'],
+  // Status badges and alerts: `bg-success/10 text-success` and the like.
+  ['destructive', 'background'],
+  ['destructive', 'card'],
+  ['success', 'background'],
+  ['success', 'card'],
+  ['warning', 'background'],
+  ['warning', 'card'],
+  ['info', 'background'],
+  ['info', 'card'],
 ];
 
 /** Contrast of a {@link TEXT_PAIRS} entry within one token set. */
